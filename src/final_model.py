@@ -17,6 +17,7 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
+from pathlib import Path
 
 from sklearn.model_selection import train_test_split, StratifiedKFold, cross_val_score
 from sklearn.preprocessing import StandardScaler
@@ -163,8 +164,17 @@ def plot_roc_curves(roc_data: list):
 # ── 6. Main Pipeline ──────────────────────────────────────────────────────────
 
 def main():
-    # --- Load ---
-    df = load_data("data/diabetes.csv")
+    try:
+        # If running as a script (VS Code)
+        base_path = Path(__file__).parent
+    except NameError:
+        # If running in Jupyter notebook
+        base_path = Path.cwd()
+
+    data_path = base_path / "../data/diabetes.csv"
+    df = pd.read_csv(data_path)
+
+    print(f"Loaded {df.shape[0]} rows and {df.shape[1]} columns")
 
     # --- Preprocess ---
     X, y = preprocess(df)
