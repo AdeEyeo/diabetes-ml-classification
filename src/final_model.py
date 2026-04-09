@@ -134,7 +134,7 @@ def plot_confusion_matrix(y_test, y_pred, model_name: str):
     ax.set_title(f"Confusion Matrix – {model_name}")
     plt.tight_layout()
     filename = f"confusion_matrix_{model_name.replace(' ', '_').lower()}.png"
-    plt.savefig(f"notebooks/{filename}", dpi=150)
+    plt.savefig(filename, dpi=150)
     plt.close()
     print(f"Saved: notebooks/{filename}")
 
@@ -156,7 +156,7 @@ def plot_roc_curves(roc_data: list):
     ax.set_title("ROC Curves – Model Comparison")
     ax.legend(loc="lower right")
     plt.tight_layout()
-    plt.savefig("notebooks/roc_curves.png", dpi=150)
+    plt.savefig("roc_curves.png", dpi=150)
     plt.close()
     print("Saved: notebooks/roc_curves.png")
 
